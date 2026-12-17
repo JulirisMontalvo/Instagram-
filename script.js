@@ -58,10 +58,10 @@ let posts = loadPosts();
 const feed = document.querySelector("#feed");
 
 function createPostHTML(post) {
-  let heart = "♡";
+  let heart = "❤️";
   let likedClass = "";
   if (post.liked) {
-    heart = "♥";
+    heart = "❤️";
     likedClass = "liked";
   }
 
@@ -76,7 +76,7 @@ function createPostHTML(post) {
       </div>
       <div class="img-wrap">
         <img class="post-img" src="${post.image}" alt="${post.caption}">
-        <div class="big-heart">♥</div>
+        <div class="big-heart">❤️</div>
       </div>
       <div class="post-actions">
         <button class="like-btn ${likedClass}">${heart}</button>
@@ -114,9 +114,9 @@ function toggleLike(postEl) {
   const button = postEl.querySelector(".like-btn");
   button.classList.toggle("liked");
   if (post.liked) {
-    button.textContent = "♥";
+    button.textContent = "❤️";
   } else {
-    button.textContent = "♡";
+    button.textContent = "❤️";
   }
   postEl.querySelector(".like-count").textContent = post.likes;
 }
