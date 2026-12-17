@@ -162,5 +162,27 @@ cancelBtn.addEventListener("click", function () {
 imageChoice.addEventListener("change", function () {
   preview.src = imageChoice.value;
 });
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const newPost = {
+    id: Date.now(),
+    username: MY_USERNAME,
+    location: "Hallway",
+    image: imageChoice.value,
+    caption: captionInput.value,
+    likes: 0,
+    liked: false,
+    time: "Just now"
+  };
+
+  posts.unshift(newPost);
+  savePosts();
+  renderFeed();
+
+  form.reset();
+  preview.src = imageChoice.value;
+  newPostBox.classList.add("hidden");
+});
 
 renderFeed();
