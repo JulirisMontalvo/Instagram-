@@ -24,3 +24,12 @@ button{
     font-size: 24px;
     cursor: pointer;
 }
+.app{
+    max-width: 470px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--card);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding-bottom: 70px;
+}
