@@ -1,1 +1,26 @@
-/* Hallway styles — we start this on Day 2 */
+:root{
+ --bg: #fafafa ;
+ --card: #ffffff ;
+ --text: #1a1a1a;
+ --muted: #8e8e8e;
+ --border: #e6e6e6;
+ --accent: #ff3b5c;
+ --school: #6c3ce1;
+ --school-2: #fafafa;
+}
+*{
+     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: -apple-system, "segoe UI", Roboto, Helvetica, Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+button{
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
