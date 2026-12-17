@@ -40,7 +40,21 @@ const starterPosts = [
     time: "2 days ago"
   }
 ];
-let posts = starterPosts;
+const MY_USERNAME = "Juliris_2008";
+function savePosts() {
+  localStorage.setItem("hallway-posts", JSON.stringify(posts));
+}
+
+function loadPosts() {
+  const saved = localStorage.getItem("hallway-posts");
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  return starterPosts;
+}
+
+let posts = loadPosts();
+
 const feed = document.querySelector("#feed");
 
 function createPostHTML(post) {
