@@ -101,6 +101,7 @@ function toggleLike(postEl) {
   const id = Number(postEl.dataset.id);
   const post = posts.find(function (p) {
     return p.id === id;
+    savePosts();
   });
 
   post.liked = !post.liked;
