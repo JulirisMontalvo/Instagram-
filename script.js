@@ -40,4 +40,4 @@ const starterPosts = [
     time: "2 days ago"
   }
 ];
-
+let posts = starterPosts;
