@@ -1,33 +1,43 @@
-    // Hallway JavaScript — we start this on Day 3
+const starterPosts = [
+  {
+    id: 1,
+    username: "robotics_club",
+    location: "Room 214",
+    image: "images/robotics.jpg",
+    caption: "Our bot made it to regionals! ",
+    likes: 24,
+    liked: false,
+    time: "2 hours ago"
+  },
+  {
+    id: 2,
+    username: "student_council",
+    location: "Main Gym",
+    image: "images/pep-rally.jpg",
+    caption: "Pep rally Friday. Wear school colors! ",
+    likes: 87,
+    liked: false,
+    time: "5 hours ago"
+  },
+  {
+    id: 3,
+    username: "art_dept",
+    location: "Art Wing",
+    image: "images/art-show.jpg",
+    caption: "Spring art show is up. Come see it after school ",
+    likes: 41,
+    liked: false,
+    time: "1 day ago"
+  },
+  {
+    id: 4,
+    username: "lions_soccer",
+    location: "North Field",
+    image: "images/soccer.jpg",
+    caption: "3-1 win tonight! Thanks for coming out ⚽",
+    likes: 63,
+    liked: false,
+    time: "2 days ago"
+  }
+];
 
-button:hover {
-    opacity: 0.6;
-}
-.like-btn.liked{
-    color: var(--accent);
-    animation: pop 0.3s ease;
-}
-@keyframes pop { 
-    0%{transform: scale(1);}
-    50%{transform: scale(1.4);}
-    100%{transform: scale(1);}
-}
-console.log("Hello from the hallway!");
-const likeButtons = document.querySelectorAll(".like-btn");
-likeButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
-        const post=button.closest(".post");
-        const countEl=post.querySelector(".like-count");
-        let count= Number(countEl.textContent);
-        if(button.classList.contains("liked")){
-           button.textContent="❤️";
-              count= count-1;
-        }
-        else{
-            button.classList.contains("liked");
-            button.textContent="💔";
-            count= count+1;
-        }
-        countEl.textContent=count;
-    });
-});
