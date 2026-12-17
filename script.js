@@ -82,3 +82,5 @@ function renderFeed() {
     feed.innerHTML += createPostHTML(post);
   });
 }
+
+renderFeed();
