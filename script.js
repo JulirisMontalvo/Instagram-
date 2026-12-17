@@ -83,4 +83,34 @@ function renderFeed() {
   });
 }
 
+function toggleLike(postEl) {
+  const id = Number(postEl.dataset.id);
+  const post = posts.find(function (p) {
+    return p.id === id;
+  });
+
+  post.liked = !post.liked;
+  if (post.liked) {
+    post.likes = post.likes + 1;
+  } else {
+    post.likes = post.likes - 1;
+  }
+
+  const button = postEl.querySelector(".like-btn");
+  button.classList.toggle("liked");
+  if (post.liked) {
+    button.textContent = "♥";
+  } else {
+    button.textContent = "♡";
+  }
+  postEl.querySelector(".like-count").textContent = post.likes;
+}
+
+feed.addEventListener("click", function (event) {
+  const likeBtn = event.target.closest(".like-btn");
+  if (likeBtn) {
+    toggleLike(likeBtn.closest(".post"));
+  }
+});
+
 renderFeed();
