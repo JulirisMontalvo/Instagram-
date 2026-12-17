@@ -12,16 +12,4 @@ button:hover {
     50%{transform: scale(1.4);}
     100%{transform: scale(1);}
 }
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 470px;
-    display: flex;
-    justify-content: space-around;
-    padding: 10px 0;
-    background-color: var(--card);
-    border-top: 1px solid var(--border);
-}
+console.log("Hello from the hallway!");
