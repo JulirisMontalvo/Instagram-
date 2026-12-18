@@ -1,188 +1,192 @@
 const starterPosts = [
-  {
-    id: 1,
-    username: "robotics_club",
-    location: "Room 214",
-    image: "images/robotics.jpg",
-    caption: "Our bot made it to regionals! ",
-    likes: 24,
-    liked: false,
-    time: "2 hours ago"
-  },
-  {
-    id: 2,
-    username: "student_council",
-    location: "Main Gym",
-    image: "images/pep-rally.jpg",
-    caption: "Pep rally Friday. Wear school colors! ",
-    likes: 87,
-    liked: false,
-    time: "5 hours ago"
-  },
-  {
-    id: 3,
-    username: "art_dept",
-    location: "Art Wing",
-    image: "images/art-show.jpg",
-    caption: "Spring art show is up. Come see it after school ",
-    likes: 41,
-    liked: false,
-    time: "1 day ago"
-  },
-  {
-    id: 4,
-    username: "lions_soccer",
-    location: "North Field",
-    image: "images/soccer.jpg",
-    caption: "3-1 win tonight! Thanks for coming out ⚽",
-    likes: 63,
-    liked: false,
-    time: "2 days ago"
-  }
-];
-const MY_USERNAME = "Juliris_2008";
-function savePosts() {
-  localStorage.setItem("hallway-posts", JSON.stringify(posts));
-}
+    {
+        id: 1,
+        username: "soccer_team",
+        location: "Room 312",
+        image: "images/soccer.jpg",
+        caption: "Check out our latest match highlights!",
+        likes: 24,
+        liked: false,
+        time: " 4 hours ago"
+    },
 
-function loadPosts() {
-  const saved = localStorage.getItem("hallway-posts");
-  if (saved) {
-    return JSON.parse(saved);
-  }
-  return starterPosts;
-}
+    {
+        id: 2,
+        username: "HollandTech Student Government",
+        location: "Main Hall",
+        image: "images/pep-rally.jpg",
+        caption: "Great event today! #studentlife #community",
+        likes: 15,
+        liked: false,
+        time: " 1 hour ago"
+    },
+
+
+    {
+        id: 4,
+        username: "FoodieClub",
+        location: "Cafeteria",
+        image: "images/cafeteria.jpg",
+        caption: "Check out the most recent changes in our cafeteria! #food #campus🍕🍽",
+        likes: 67,
+        liked: false,
+        time: " 4 days ago"
+    }
+ ];
+
+const MY_USERNAME = "Juliris123";
+
+ function savePosts() {
+    localStorage.setItem("hallway-posts", JSON.stringify(posts));
+ }
+
+ function loadPosts() {
+    const saved = localStorage.getItem("hallway-posts");
+    if (saved) {
+        try {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+                return parsed;
+            }
+        } catch (error) {
+            console.warn("Could not load saved posts.", error);
+        }
+    }
+    return starterPosts;
+ }
 
 let posts = loadPosts();
 
-const feed = document.querySelector("#feed");
+const feed=document.getElementById("feed");
 
 function createPostHTML(post) {
-  let heart = "❤️";
-  let likedClass = "";
-  if (post.liked) {
-    heart = "❤️";
-    likedClass = "liked";
-  }
+    let heart = "💖";
+    let likedClass = "";
+    if (post.liked) {
+        heart = "❤️";
+        likedClass = "liked";
+    }
 
-  return `
+    return `
     <article class="post" data-id="${post.id}">
-      <div class="post-header">
-        <div class="avatar">${post.username[0].toUpperCase()}</div>
-        <div>
-          <p class="username">${post.username}</p>
-          <p class="location">${post.location}</p>
-        </div>
-      </div>
-      <div class="img-wrap">
-        <img class="post-img" src="${post.image}" alt="${post.caption}">
-        <div class="big-heart">❤️</div>
-      </div>
-      <div class="post-actions">
-        <button class="like-btn ${likedClass}">${heart}</button>
-        <button class="icon-btn"> </button>
-        <button class="icon-btn">➡️</button>
-      </div>
-      <p class="likes"><span class="like-count">${post.likes}</span> likes</p>
-      <p class="caption"><strong>${post.username}</strong> ${post.caption}</p>
-      <p class="time">${post.time}</p>
+    <div class="post-header">
+    <div class="avatar">${post.username.charAt(0).toUpperCase()}</div>
+    <div>
+    <p class="username">${post.username}</p>
+    <p class="location">${post.location}</p>
+    </div>
+    </div>
+    <div class="img-wrap">
+    <img class="post-img" src="${post.image}" alt="${post.caption}">
+    <div class="big-heart">💗</div>
+    </div>
+    <div class="post-actions">
+    <button class="like-button ${likedClass}" type="button" aria-label="Like post">${heart}</button>
+    <button class="icon-btn" type="button" aria-label="Comment">💬</button>
+    <button class="icon-btn" type="button" aria-label="Share">🔗</button>
+    </div>
+    <p class="likes"><span class="like-count">${post.likes}</span> likes</p>
+    <p class="caption"><strong>${post.username}</strong> ${post.caption}</p>
+    <p class="time">${post.time}</p>
     </article>
-  `;
+    `;
 }
 
 function renderFeed() {
-  feed.innerHTML = "";
-  posts.forEach(function (post) {
-    feed.innerHTML += createPostHTML(post);
-  });
+    feed.innerHTML = "";
+    posts.forEach(function(post) {
+        feed.innerHTML += createPostHTML(post);
+    });
 }
 
 function toggleLike(postEl) {
-  const id = Number(postEl.dataset.id);
-  const post = posts.find(function (p) {
-    return p.id === id;
+    const id = Number(postEl.dataset.id);
+    const post = posts.find(function(p) {
+        return p.id === id;
+    });
+    if (!post) return;
+
+    post.liked = !post.liked;
+    if (post.liked) {
+        post.likes = post.likes + 1;
+    } else {
+        post.likes = post.likes - 1;
+    }
+
+    const button = postEl.querySelector(".like-button");
+    button.classList.toggle("liked");
+    if (post.liked) {
+        button.textContent = "❤️";
+    } else {
+        button.textContent = "💛";
+    }
+    postEl.querySelector(".like-count").textContent = post.likes;
     savePosts();
-  });
-
-  post.liked = !post.liked;
-  if (post.liked) {
-    post.likes = post.likes + 1;
-  } else {
-    post.likes = post.likes - 1;
-  }
-
-  const button = postEl.querySelector(".like-btn");
-  button.classList.toggle("liked");
-  if (post.liked) {
-    button.textContent = "❤️";
-  } else {
-    button.textContent = "❤️";
-  }
-  postEl.querySelector(".like-count").textContent = post.likes;
 }
 
-feed.addEventListener("click", function (event) {
-  const likeBtn = event.target.closest(".like-btn");
-  if (likeBtn) {
+feed.addEventListener("click", function(event) {
+    const likeBtn = event.target.closest(".like-button");
+    if (!likeBtn) return;
     toggleLike(likeBtn.closest(".post"));
-  }
 });
-feed.addEventListener("dblclick", function (event) {
-  if (event.target.classList.contains("post-img")) {
-    const postEl = event.target.closest(".post");
-    const button = postEl.querySelector(".like-btn");
 
+feed.addEventListener("dblclick", function(event) {
+    if (!event.target.classList.contains("post-img")) return;
+
+    const postEl = event.target.closest(".post");
+    const button = postEl.querySelector(".like-button");
     if (!button.classList.contains("liked")) {
-      toggleLike(postEl);
+        toggleLike(postEl);
     }
 
     const bigHeart = postEl.querySelector(".big-heart");
     bigHeart.classList.add("show");
-    setTimeout(function () {
-      bigHeart.classList.remove("show");
+    setTimeout(function() {
+        bigHeart.classList.remove("show");
     }, 800);
-  }
 });
+
 const addBtn = document.querySelector("#add-btn");
-const newPostBox = document.querySelector("#new-post");
+const newPostbox = document.querySelector("#new-post");
 const form = document.querySelector("#post-form");
 const imageChoice = document.querySelector("#image-choice");
 const preview = document.querySelector("#preview");
-const captionInput = document.querySelector("#caption-input");
+const captionInput = document.querySelector("#caption");
 const cancelBtn = document.querySelector("#cancel-btn");
 
-addBtn.addEventListener("click", function () {
-  newPostBox.classList.remove("hidden");
+addBtn.addEventListener("click", function() {
+    newPostbox.classList.remove("hidden");
 });
 
-cancelBtn.addEventListener("click", function () {
-  newPostBox.classList.add("hidden");
+cancelBtn.addEventListener("click", function() {
+    newPostbox.classList.add("hidden");
 });
 
-imageChoice.addEventListener("change", function () {
-  preview.src = imageChoice.value;
+imageChoice.addEventListener("change", function() {
+    preview.src = imageChoice.value;
 });
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
 
-  const newPost = {
-    id: Date.now(),
-    username: MY_USERNAME,
-    location: "Hallway",
-    image: imageChoice.value,
-    caption: captionInput.value,
-    likes: 0,
-    liked: false,
-    time: "Just now"
-  };
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
-  posts.unshift(newPost);
-  savePosts();
-  renderFeed();
+    const newPost = {
+        id: Date.now(),
+        username: MY_USERNAME,
+        location: "Hallway",
+        image: imageChoice.value,
+        caption: captionInput.value,
+        likes: 0,
+        liked: false,
+        time: "Just now"
+    };
 
-  form.reset();
-  preview.src = imageChoice.value;
-  newPostBox.classList.add("hidden");
+    posts.unshift(newPost);
+    savePosts();
+    renderFeed();
+
+    newPostbox.classList.add("hidden");
+    form.reset();
+    preview.src = imageChoice.value;
 });
 
 renderFeed();
